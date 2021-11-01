@@ -88,3 +88,35 @@ This class includes the following methods.
  
 # Voltage Barrier Functions
 
+We implement 5 voltage barrier functions that are for evaluating the violance of voltages.
+
+`DEF environments.var_voltage_control.voltage_barrier.bowl.bowl(vs, v_ref=1.0, scale=.1)` is the function of the bowl-shape voltage barrier. `vs` are an array of voltages. `v_ref` and `scale` are 2 hyperparameters that control the shape of the embedded Gaussian.
+
+`DEF environments.var_voltage_control.voltage_barrier.bump.bump(vs)` is the function of the bump-shape voltage barrier. `vs` are an array of voltages.
+
+`DEF environments.var_voltage_control.voltage_barrier.courant_beltrami.courant_beltrami(vs, v_lower=0.95, v_upper=1.05)` is the function of the courant-beltrami-shape voltage barrier. `vs` are an array of voltages. `v_lower` and `v_upper` are 2 hyperparameters that control the safety range of voltages.
+
+`DEF environments.var_voltage_control.voltage_barrier.l1.l1(vs, v_ref=1.0)` is the function of the l1-shape voltage barrier. `vs` are an array of voltages. `v_ref` is the reference voltage.
+
+`DEF environments.var_voltage_control.voltage_barrier.l2.l2(vs, v_ref=1.0)` is the function of the l2-shape voltage barrier. `vs` are an array of voltages. `v_ref` is the reference voltage.
+
+If you would add new barrier functions, you should write a `.py` file including a voltage varrier function that can process an arrary of voltages. Then, register the new barrier function in the `voltage_barrier_registry.py`. E.g.,
+
+```
+from .bowl import bowl
+from .bump import bump
+from .courant_beltrami import courant_beltrami
+from .l1 import l1
+from .l2 import l2
+from .[your voltage barrier] import [your voltage barrier]
+
+
+Voltage_Barrier = dict(
+    l1=l1,
+    l2=l2,
+    bowl=bowl,
+    bump=bump,
+    courant_beltrami=courant_beltrami,
+    [your voltage barrier]=[your voltage barrier]
+)
+```
