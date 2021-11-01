@@ -6,7 +6,7 @@ This class includes the following methods.
 
 `def reset(self, reset_time=True)` is the function that resets the state of the environment. If `reset_time=True`, each time the reset will randomly select a date from the dataset.
 
-`def manual_reset(self, day, hour, interval)` is the function that manually reset the environment with the assigned day, hour and interval. E.g., if we would reset the environment on 365 days, 11 hours and 15 mins from the initial date in the dataset, it should be `manual_reset(365, 11, 5)`.
+`def manual_reset(self, day, hour, interval)` is the function that manually reset the environment with the assigned day, hour and interval. E.g., if you would reset the environment on 365 days, 11 hours and 15 mins starting from the initial date in the dataset, it should be `manual_reset(365, 11, 5)`.
 
 `def step(self, actions, add_noise=True)` is the function that yields the reward, termination_flag and info according to the current state and actions. `actions` is the vector of agents' actions. If `add_noise=True`, the observations will be added truncated Gaussian noise with no negative samples accepted.
 
